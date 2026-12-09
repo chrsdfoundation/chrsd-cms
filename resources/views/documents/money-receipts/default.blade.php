@@ -138,6 +138,12 @@
             min-height: 17px; font-weight: 500; color: #26221c;
             padding: 0 2px 2px; font-size: 13px;
         }
+        /* Two labelled fields sharing one row (payment method + transaction ID) */
+        .line--pair { gap: 18px; }
+        .pair { flex: 1; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+        .pair .k { font-size: 11.5px; color: #6c655a; font-weight: 600; white-space: nowrap; }
+        .pair .v { flex: 1; border-bottom: 1px dotted #b3a998; min-height: 17px; font-weight: 500; color: #26221c; padding: 0 2px 2px; font-size: 13px; min-width: 0; }
+        .pair .v.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; word-break: break-all; }
 
         .amount-box {
             margin: 14px 0 4px; display: flex; justify-content: space-between;
@@ -274,8 +280,8 @@
                 </div>
                 <div>
                     <h3>CHRSD Foundation</h3>
-                    <div class="sub">Centre for Humanitarian Research &amp; Social Development · Dhaka, Bangladesh</div>
-                    <div class="reg">Registered under the Registrar of Joint Stock Companies &amp; Firms (RJSC), Bangladesh · Reg No. S-14480/2026.</div>
+                    <div class="sub">Centre for Humanitarian Research &amp; Social Development</div>
+                    <div class="reg">RJSC Reg No. S-14480/2026.</div>
                 </div>
             </div>
             <div class="rcpt-title">
@@ -294,11 +300,15 @@
                 <span class="k">On account of:</span>
                 <span class="v">{{ $receipt->purpose }}</span>
             </div>
-            <div class="line">
-                <span class="k">Payment method:</span>
-                <span class="v">
-                    {{ $receipt->payment_method?->getLabel() }}@if ($receipt->reference_no) · {{ $receipt->reference_no }}@endif
-                </span>
+            <div class="line line--pair">
+                <div class="pair">
+                    <span class="k">Payment method:</span>
+                    <span class="v">{{ $receipt->payment_method?->getLabel() ?? '—' }}</span>
+                </div>
+                <div class="pair">
+                    <span class="k">Transaction ID:</span>
+                    <span class="v mono">{{ $receipt->reference_no ?: '—' }}</span>
+                </div>
             </div>
             @if ($receipt->received_by)
             <div class="line">
@@ -334,14 +344,15 @@
                 <span class="ico">📍</span>
                 <span class="txt">
                     <b>Address</b>
-                    29 Toyenbee Circular Road (5th Floor), Motijheel C/A, Dhaka
+                    CHRSD Foundation<br>
+                    29 Toyenbee Circular Road (5th Floor), Motijheel C/A, <span style="white-space:nowrap;">Dhaka-1000.</span>
                 </span>
             </div>
             <div class="item">
                 <span class="ico">☎</span>
                 <span class="txt">
                     <b>Phone</b>
-                    +880-2-47122566
+                    +880-2-47122566; +8801334383341
                 </span>
             </div>
             <div class="item" style="grid-column: 1 / -1;">

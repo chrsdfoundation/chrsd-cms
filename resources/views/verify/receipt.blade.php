@@ -243,7 +243,7 @@
                     </div>
                     <div>
                         <h3>CHRSD Foundation</h3>
-                        <div class="sub">Centre for Humanitarian Research &amp; Social Development · Dhaka, Bangladesh</div>
+                        <div class="sub">Centre for Humanitarian Research &amp; Social Development</div>
                     </div>
                 </div>
                 <div class="badge-title">
@@ -269,8 +269,11 @@
                     <dt>Payment Method</dt>
                     <dd>
                         {{ $receipt->payment_method?->getLabel() }}
-                        @if ($receipt->reference_no) · <span class="mono">{{ $receipt->reference_no }}</span>@endif
                     </dd>
+                </div>
+                <div class="row">
+                    <dt>Transaction ID</dt>
+                    <dd class="mono">{{ $receipt->reference_no ?: '—' }}</dd>
                 </div>
                 <div class="row">
                     <dt>Amount</dt>
