@@ -180,6 +180,10 @@ jobs:
             # Generate Shield permissions (for Certificate and OfficialLetter resources)
             php artisan shield:generate --all --panel=admin --no-interaction || true
             php artisan shield:generate --all --panel=portal --no-interaction || true
+            # Re-sync role grants (hr_manager / hr_staff / viewer). shield:generate only
+            # creates permission rows; without this step newly added resources such as
+            # Business Cards stay invisible to non-super-admin roles on live.
+            php artisan db:seed --class=RolePermissionSeeder --force || echo "WARNING: RolePermissionSeeder failed - role grants not synced"
             # Sync master/reference data (idempotent — updateOrCreate).
             php artisan db:seed --class=DocumentLookupSeeder --force || true
             php artisan db:seed --class=DepartmentSeeder --force || true
