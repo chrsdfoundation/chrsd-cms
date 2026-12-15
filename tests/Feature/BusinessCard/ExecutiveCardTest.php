@@ -439,7 +439,7 @@ class ExecutiveCardTest extends TestCase
 
     /* ------------------------------------------------------- authorisation */
 
-    private function viewer(array $permissions = ['view_business_card']): User
+    private function viewer(array $permissions = ['view_business::card']): User
     {
         foreach ($permissions as $name) {
             Permission::firstOrCreate(['name' => $name, 'guard_name' => 'web']);
@@ -468,7 +468,7 @@ class ExecutiveCardTest extends TestCase
         Storage::fake('local');
         $export = $this->exporter()->export($this->card(), BusinessCardExport::KIND_ARTWORK, null);
 
-        $this->actingAs($this->viewer(['view_official_letter']))
+        $this->actingAs($this->viewer(['view_official::letter']))
             ->get(route('business-cards.exports.download', $export))
             ->assertForbidden();
     }
@@ -477,8 +477,8 @@ class ExecutiveCardTest extends TestCase
     {
         $card = $this->card();
 
-        $this->assertFalse($this->viewer(['view_business_card'])->can('approve', $card));
-        $this->assertTrue($this->viewer(['view_business_card', 'approve_business_card'])->can('approve', $card));
+        $this->assertFalse($this->viewer(['view_business::card'])->can('approve', $card));
+        $this->assertTrue($this->viewer(['view_business::card', 'approve_business_card'])->can('approve', $card));
     }
 
     /* ------------------------------------------------------------- Filament */
@@ -486,7 +486,7 @@ class ExecutiveCardTest extends TestCase
     private function adminUser(): User
     {
         Filament::setCurrentPanel(Filament::getPanel('admin'));
-        $names = ['view_any_business_card', 'view_business_card', 'update_business_card', 'approve_business_card'];
+        $names = ['view_any_business::card', 'view_business::card', 'update_business::card', 'approve_business_card'];
         foreach ($names as $name) {
             Permission::firstOrCreate(['name' => $name, 'guard_name' => 'web']);
         }
